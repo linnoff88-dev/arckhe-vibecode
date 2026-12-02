@@ -49,7 +49,7 @@
 ## ESTRUTURA DE ARQUIVOS
 
 ```
-vibecode/
+arckhe-vibecode/
 ├── index.html                          # Landing page do curso
 ├── curso/
 │   ├── fundamentos/                    # T1 — Emerald
