@@ -1,12 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 4.5 — Testes Automatizados com IA | ⚡ Vibe Coding</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 4.5 — Testes Automatizados com IA | ⚡ Vibe Coding</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -16,191 +39,7 @@
           }
         }
       }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%); }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    pre { overflow-x: auto; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <!-- NAVIGATION -->
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../../index.html" class="flex items-center space-x-2 text-primary hover:text-yellow-300">
-            <span class="text-2xl">⚡</span>
-            <span class="font-bold text-lg hidden sm:inline">Vibe Coding</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="../fundamentos/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="../leigos/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Leigos</span></a>
-          <a href="../executivos/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Executivos</span></a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Técnicos</span></a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- BREADCRUMB -->
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-    <div class="flex items-center space-x-2 text-sm text-neutral-400">
-      <a href="../../index.html" class="hover:text-blue-400">Início</a>
-      <span>/</span>
-      <a href="index.html" class="hover:text-blue-400">Técnicos</a>
-      <span>/</span>
-      <span class="text-blue-400">Módulo 4.5</span>
-    </div>
-  </nav>
-
-  <!-- HEADER -->
-  <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 4.5</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🧪 Testes Automatizados com IA</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl">Testes robustos sêo o guardrail que permite que agentes operem com segurança máxima. Aprenda a gerar e manter suites completas de testes usando IA — unitários, integraçêo, E2E e TDD invertido.</p>
-      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-blue-400">7</div>
-          <div class="text-xs text-neutral-400">Tópicos</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-blue-400">35</div>
-          <div class="text-xs text-neutral-400">Minutos</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-blue-400">Avançado</div>
-          <div class="text-xs text-neutral-400">Nível</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-blue-400">Prático</div>
-          <div class="text-xs text-neutral-400">Tipo</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- CONTEÚDO -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- TÓPICO 1 -->
-    <section id="topico-1" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">1</span>
-        <h2 class="text-2xl font-bold">🛡️ Por que testes sêo o guardrail do vibe coding</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Existe uma relaçêo direta entre cobertura de testes e a capacidade de usar IA com segurança: <strong class="text-blue-400">quanto mais testes, mais seguramente o agente pode operar autonomamente</strong>. Um agente com suite robusta pode refatorar, otimizar e adicionar features com confiança — qualquer regressêo é detectada imediatamente, antes de chegar a produçêo.
-      </p>
-
-      <!-- Data box: 3x less failures -->
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4">📊 O Impacto Real dos Testes em Projetos de Vibe Coding</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-          <div class="bg-dark-800/50 rounded-lg p-4">
-            <div class="text-3xl font-bold text-blue-400 mb-1">3x</div>
-            <div class="text-sm text-neutral-400">menos falhas em produçêo em projetos com cobertura &gt;80% vs. sem testes (análise de 200 projetos, GitHub 2025)</div>
-          </div>
-          <div class="bg-dark-800/50 rounded-lg p-4">
-            <div class="text-3xl font-bold text-blue-400 mb-1">4x</div>
-            <div class="text-sm text-neutral-400">mais rápido para aprovar PRs de agentes com suite robusta — reviewers confiam no pipeline, nêo apenas no diff</div>
-          </div>
-          <div class="bg-dark-800/50 rounded-lg p-4">
-            <div class="text-3xl font-bold text-blue-400 mb-1">90%</div>
-            <div class="text-sm text-neutral-400">dos bugs introduzidos por IA sêo detectados por testes antes do deploy quando cobertura &gt;80%</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Karpathy quote + analogy -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-          <p class="text-sm text-neutral-500 mb-2 uppercase font-semibold tracking-wide">Andrej Karpathy, 2024</p>
-          <blockquote class="text-neutral-300 text-sm italic leading-relaxed border-l-4 border-blue-500 pl-4">
-            "The agent needs tests the same way a pilot needs instruments. You wouldn't fly blind — you wouldn't run agentic code without a test suite that can tell you immediately when something goes wrong."
-          </blockquote>
-        </div>
-        <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-          <h4 class="font-semibold text-blue-400 mb-3">Analogia: Testes como Rede de Segurança</h4>
-          <p class="text-sm text-neutral-300 leading-relaxed">Imagine um acrobata (o agente) trabalhando em um trapézio (o codebase). Sem rede de segurança, cada manobra arriscada pode ser fatal. Com a rede (suite de testes), o acrobata pode executar movimentos mais ousados e complexos — sabendo que uma queda nêo é catastrófica. Mais testes = movimentos mais ousados possíveis.</p>
-        </div>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-        <h3 class="text-lg font-semibold text-primary mb-3">💡 Testes como Especificaçêo Executável</h3>
-        <p class="text-neutral-300 text-sm">Em vibe coding avançado, testes nêo sêo apenas verificaçêo — sêo especificaçêo. Um teste bem escrito descreve exatamente o comportamento esperado do sistema. O agente usa essa especificaçêo para implementar corretamente e para verificar se sua implementaçêo está certa. Testes primeiro = contratos antes do código.</p>
-      </div>
-    </section>
-
-    <!-- TÓPICO 2 -->
-    <section id="topico-2" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">2</span>
-        <h2 class="text-2xl font-bold">🧩 Testes unitários por prompt — cobertura com edge cases</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        A IA é excepcionalmente boa em gerar testes unitários — especialmente para <strong class="text-blue-400">identificar e cobrir edge cases</strong> que humanos frequentemente esquecem. Com o prompt certo, você obtém uma suite completa incluindo casos extremos em minutos.
-      </p>
-
-      <!-- Full example: function + prompt + generated test -->
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4">📋 Exemplo Completo: Funçêo → Prompt → Testes Gerados</h3>
-        <div class="space-y-4">
-          <div>
-            <p class="text-xs text-neutral-500 font-semibold uppercase tracking-wide mb-2">Passo 1 — A funçêo a testar (TypeScript)</p>
-            <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 font-mono"><code>// src/utils/calculateDiscount.ts
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background:linear-gradient(135deg,#f8fafc 0,#e2e8f0 50%,#f1f5f9 100%)}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}pre{overflow-x:auto}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../../index.html" class="flex items-center space-x-2 text-primary hover:text-yellow-300"> <span class="text-2xl">⚡</span> <span class="font-bold text-lg hidden sm:inline">Vibe Coding</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="../fundamentos/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a href="../leigos/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Leigos</span></a> <a href="../executivos/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Executivos</span></a> <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Técnicos</span></a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a href="../../index.html" class="hover:text-blue-400">Início</a> <span>/</span> <a href="index.html" class="hover:text-blue-400">Técnicos</a> <span>/</span> <span class="text-blue-400">Módulo 4.5</span> </div> </nav> <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 4.5</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🧪 Testes Automatizados com IA</h1> <p class="text-lg text-neutral-400 max-w-3xl">Testes robustos são o guardrail que permite que agentes operem com segurança máxima. Aprenda a gerar e manter suites completas de testes usando IA — unitários, integração, E2E e TDD invertido.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-blue-400">7</div> <div class="text-xs text-neutral-400">Tópicos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-blue-400">35</div> <div class="text-xs text-neutral-400">Minutos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-blue-400">Avançado</div> <div class="text-xs text-neutral-400">Nível</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-blue-400">Prático</div> <div class="text-xs text-neutral-400">Tipo</div> </div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section id="topico-1" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">1</span> <h2 class="text-2xl font-bold">🛡️ Por que testes são o guardrail do vibe coding</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Existe uma relação direta entre cobertura de testes e a capacidade de usar IA com segurança: <strong class="text-blue-400">quanto mais testes, mais seguramente o agente pode operar autonomamente</strong>. Um agente com suite robusta pode refatorar, otimizar e adicionar features com confiança — qualquer regressão é detectada imediatamente, antes de chegar a produção. </p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">📊 O Impacto Real dos Testes em Projetos de Vibe Coding</h3> <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center"> <div class="bg-dark-800/50 rounded-lg p-4"> <div class="text-3xl font-bold text-blue-400 mb-1">3x</div> <div class="text-sm text-neutral-400">menos falhas em produção em projetos com cobertura &gt;80% vs. sem testes (análise de 200 projetos, GitHub 2025)</div> </div> <div class="bg-dark-800/50 rounded-lg p-4"> <div class="text-3xl font-bold text-blue-400 mb-1">4x</div> <div class="text-sm text-neutral-400">mais rápido para aprovar PRs de agentes com suite robusta — reviewers confiam no pipeline, não apenas no diff</div> </div> <div class="bg-dark-800/50 rounded-lg p-4"> <div class="text-3xl font-bold text-blue-400 mb-1">90%</div> <div class="text-sm text-neutral-400">dos bugs introduzidos por IA são detectados por testes antes do deploy quando cobertura &gt;80%</div> </div> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"> <p class="text-sm text-neutral-500 mb-2 uppercase font-semibold tracking-wide">Andrej Karpathy, 2024</p> <blockquote class="text-neutral-300 text-sm italic leading-relaxed border-l-4 border-blue-500 pl-4"> "The agent needs tests the same way a pilot needs instruments. You wouldn't fly blind — you wouldn't run agentic code without a test suite that can tell you immediately when something goes wrong." </blockquote> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-semibold text-blue-400 mb-3">Analogia: Testes como Rede de Segurança</h4> <p class="text-sm text-neutral-300 leading-relaxed">Imagine um acrobata (o agente) trabalhando em um trapézio (o codebase). Sem rede de segurança, cada manobra arriscada pode ser fatal. Com a rede (suite de testes), o acrobata pode executar movimentos mais ousados e complexos — sabendo que uma queda não é catastrófica. Mais testes = movimentos mais ousados possíveis.</p> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3">💡 Testes como Especificação Executável</h3> <p class="text-neutral-300 text-sm">Em vibe coding avançado, testes não são apenas verificação — são especificação. Um teste bem escrito descreve exatamente o comportamento esperado do sistema. O agente usa essa especificação para implementar corretamente e para verificar se sua implementação está certa. Testes primeiro = contratos antes do código.</p> </div> </section> <section id="topico-2" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">2</span> <h2 class="text-2xl font-bold">🧩 Testes unitários por prompt — cobertura com edge cases</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> A IA é excepcionalmente boa em gerar testes unitários — especialmente para <strong class="text-blue-400">identificar e cobrir edge cases</strong> que humanos frequentemente esquecem. Com o prompt certo, você obtém uma suite completa incluindo casos extremos em minutos. </p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">📋 Exemplo Completo: Função → Prompt → Testes Gerados</h3> <div class="space-y-4"> <div> <p class="text-xs text-neutral-500 font-semibold uppercase tracking-wide mb-2">Passo 1 — A função a testar (TypeScript)</p> <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 font-mono"><code>// src/utils/calculateDiscount.ts
 export function calculateDiscount(
   price: number,
   discountPercent: number
@@ -210,21 +49,13 @@ export function calculateDiscount(
     throw new Error('Discount must be between 0 and 100');
   const discounted = price * (1 - discountPercent / 100);
   return Math.round(discounted * 100) / 100;
-}</code></pre>
-          </div>
-          <div>
-            <p class="text-xs text-neutral-500 font-semibold uppercase tracking-wide mb-2">Passo 2 — O prompt para gerar os testes</p>
-            <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 font-mono"><code>"Gere testes unitários completos para @src/utils/calculateDiscount.ts
+}</code></pre> </div> <div> <p class="text-xs text-neutral-500 font-semibold uppercase tracking-wide mb-2">Passo 2 — O prompt para gerar os testes</p> <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 font-mono"><code>"Gere testes unitários completos para @src/utils/calculateDiscount.ts
 
 Requisitos:
 1. Casos felizes: 10%, 50%, 100% de desconto
 2. Edge cases: desconto 0, preço negativo, desconto &gt;100, tipo errado
-3. Precisêo: R$100 com 33.333% de desconto deve arredondar corretamente
-4. Use Vitest. Descrições em português. Organize em describe blocks."</code></pre>
-          </div>
-          <div>
-            <p class="text-xs text-neutral-500 font-semibold uppercase tracking-wide mb-2">Passo 3 — Output gerado pela IA</p>
-            <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 font-mono"><code>// src/utils/calculateDiscount.test.ts
+3. Precisão: R$100 com 33.333% de desconto deve arredondar corretamente
+4. Use Vitest. Descrições em português. Organize em describe blocks."</code></pre> </div> <div> <p class="text-xs text-neutral-500 font-semibold uppercase tracking-wide mb-2">Passo 3 — Output gerado pela IA</p> <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 font-mono"><code>// src/utils/calculateDiscount.test.ts
 import { describe, it, expect } from 'vitest';
 import { calculateDiscount } from './calculateDiscount';
 
@@ -262,44 +93,7 @@ describe('calculateDiscount', () => {
         .toThrow('Discount must be between 0 and 100');
     });
   });
-});</code></pre>
-          </div>
-        </div>
-      </div>
-
-      <!-- Test-first vs test-after insight -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-5">
-          <h4 class="font-bold text-red-400 mb-3">✗ Test-after (reativo)</h4>
-          <p class="text-sm text-neutral-400">Escrever código primeiro, testes depois. A IA tende a escrever testes que confirmam o que o código já faz — inclusive seus bugs. Cobertura alta, mas qualidade baixa.</p>
-        </div>
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-5">
-          <h4 class="font-bold text-emerald-400 mb-3">✓ Test-first (proativo)</h4>
-          <p class="text-sm text-neutral-300">Definir o comportamento esperado antes. Os testes tornam-se a especificaçêo real. A IA implementa para satisfazer os testes — e qualquer desvio é detectado na hora.</p>
-        </div>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-        <h3 class="text-lg font-semibold text-primary mb-3">💡 Peça Edge Cases Explicitamente</h3>
-        <p class="text-neutral-300 text-sm">Sem instruçêo explícita, a IA gera testes para o "happy path" apenas. Sempre peça: "inclua edge cases", "teste entradas inválidas", "teste valores extremos (zero, negativo, máximo possível)". A IA conhece os edge cases — mas precisa de permissêo para incluí-los.</p>
-      </div>
-    </section>
-
-    <!-- TÓPICO 3 -->
-    <section id="topico-3" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">3</span>
-        <h2 class="text-2xl font-bold">🔗 Testes de integraçêo — testando fluxos completos</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Testes de integraçêo verificam que componentes funcionam corretamente quando conectados. Em APIs REST, isso significa testar endpoints reais com banco de dados real (ou banco de testes). A IA gera esses testes de forma muito eficaz quando você fornece o <strong class="text-blue-400">contrato esperado da API</strong>.
-      </p>
-
-      <!-- Integration test code block -->
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4">🔗 Exemplo: Teste de Integraçêo para Endpoint de Pedidos</h3>
-        <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 font-mono"><code>// src/routes/orders.integration.test.ts
+});</code></pre> </div> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-5"> <h4 class="font-bold text-red-400 mb-3">✗ Test-after (reativo)</h4> <p class="text-sm text-neutral-400">Escrever código primeiro, testes depois. A IA tende a escrever testes que confirmam o que o código já faz — inclusive seus bugs. Cobertura alta, mas qualidade baixa.</p> </div> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-5"> <h4 class="font-bold text-emerald-400 mb-3">✓ Test-first (proativo)</h4> <p class="text-sm text-neutral-300">Definir o comportamento esperado antes. Os testes tornam-se a especificação real. A IA implementa para satisfazer os testes — e qualquer desvio é detectado na hora.</p> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3">💡 Peça Edge Cases Explicitamente</h3> <p class="text-neutral-300 text-sm">Sem instrução explícita, a IA gera testes para o "happy path" apenas. Sempre peça: "inclua edge cases", "teste entradas inválidas", "teste valores extremos (zero, negativo, máximo possível)". A IA conhece os edge cases — mas precisa de permissão para incluí-los.</p> </div> </section> <section id="topico-3" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">3</span> <h2 class="text-2xl font-bold">🔗 Testes de integração — testando fluxos completos</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Testes de integração verificam que componentes funcionam corretamente quando conectados. Em APIs REST, isso significa testar endpoints reais com banco de dados real (ou banco de testes). A IA gera esses testes de forma muito eficaz quando você fornece o <strong class="text-blue-400">contrato esperado da API</strong>. </p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">🔗 Exemplo: Teste de Integração para Endpoint de Pedidos</h3> <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 font-mono"><code>// src/routes/orders.integration.test.ts
 import request from 'supertest';
 import { app } from '../app';
 import { db } from '../lib/database';
@@ -344,7 +138,7 @@ describe('POST /api/orders', () => {
     expect(saved?.userId).toBe(testUserId);
   });
 
-  it('retorna 401 sem token de autenticaçêo', async () =&gt; {
+  it('retorna 401 sem token de autenticação', async () =&gt; {
     const res = await request(app)
       .post('/api/orders')
       .send({ items: [{ productId: 'prod_001', quantity: 1 }] });
@@ -359,13 +153,7 @@ describe('POST /api/orders', () => {
     expect(res.status).toBe(422);
     expect(res.body.error).toContain('items');
   });
-});</code></pre>
-      </div>
-
-      <!-- Prompt for integration tests -->
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-3">📋 Prompt para Gerar Testes de Integraçêo</h3>
-        <pre class="bg-dark-900 rounded-lg p-3 text-sm text-neutral-300 font-mono"><code>"Gere testes de integraçêo para o endpoint POST /api/orders.
+});</code></pre> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3">📋 Prompt para Gerar Testes de Integração</h3> <pre class="bg-dark-900 rounded-lg p-3 text-sm text-neutral-300 font-mono"><code>"Gere testes de integração para o endpoint POST /api/orders.
 
 @src/routes/orders.ts
 @src/services/OrderService.ts
@@ -374,51 +162,10 @@ describe('POST /api/orders', () => {
 Requisitos:
 - Use supertest para fazer requisições HTTP reais
 - Crie/destrua dados de teste em beforeAll/afterAll
-- Cubra: criaçêo com sucesso, sem auth, payload inválido,
+- Cubra: criação com sucesso, sem auth, payload inválido,
   produto inexistente, estoque insuficiente
-- Verifique persistência no banco após criaçêo bem-sucedida
-- Use banco de teste (DATABASE_URL do .env.test)"</code></pre>
-      </div>
-
-      <!-- Do/Don't grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-5">
-          <h4 class="font-bold text-red-400 mb-3">✗ Nêo teste em integraçêo</h4>
-          <ul class="space-y-2 text-sm text-neutral-400">
-            <li class="flex items-start space-x-2"><span class="text-red-400 flex-shrink-0">•</span><span>Lógica de validaçêo simples (pertence aos unitários)</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 flex-shrink-0">•</span><span>Cálculos matemáticos e transformações de string</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 flex-shrink-0">•</span><span>Fluxos de UI (pertence ao E2E)</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 flex-shrink-0">•</span><span>Tudo usando banco de dados de produçêo</span></li>
-          </ul>
-        </div>
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-5">
-          <h4 class="font-bold text-emerald-400 mb-3">✓ Teste em integraçêo</h4>
-          <ul class="space-y-2 text-sm text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 flex-shrink-0">•</span><span>Endpoints HTTP com auth e persistência real</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 flex-shrink-0">•</span><span>Fluxos que envolvem múltiplos serviços juntos</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 flex-shrink-0">•</span><span>Integrações com filas, cache e serviços externos (mockados)</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 flex-shrink-0">•</span><span>Contratos de API (status codes, shape do response)</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 4 -->
-    <section id="topico-4" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">4</span>
-        <h2 class="text-2xl font-bold">🎭 Testes E2E com Playwright/Cypress gerado por IA</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Testes End-to-End verificam fluxos completos do ponto de vista do usuário — clicando em botões, preenchendo formulários, navegando entre páginas. A IA pode gerar testes Playwright a partir de <strong class="text-blue-400">descrições de comportamento em linguagem natural</strong>, produzindo testes robustos em minutos.
-      </p>
-
-      <!-- Playwright generated test -->
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-2">🎭 Playwright Gerado pela IA — Fluxo de Login</h3>
-        <p class="text-xs text-neutral-500 mb-4">Output gerado a partir do prompt abaixo</p>
-        <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 font-mono"><code>// e2e/auth/login.spec.ts
+- Verifique persistência no banco após criação bem-sucedida
+- Use banco de teste (DATABASE_URL do .env.test)"</code></pre> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-5"> <h4 class="font-bold text-red-400 mb-3">✗ Não teste em integração</h4> <ul class="space-y-2 text-sm text-neutral-400"> <li class="flex items-start space-x-2"><span class="text-red-400 flex-shrink-0">•</span><span>Lógica de validação simples (pertence aos unitários)</span></li> <li class="flex items-start space-x-2"><span class="text-red-400 flex-shrink-0">•</span><span>Cálculos matemáticos e transformações de string</span></li> <li class="flex items-start space-x-2"><span class="text-red-400 flex-shrink-0">•</span><span>Fluxos de UI (pertence ao E2E)</span></li> <li class="flex items-start space-x-2"><span class="text-red-400 flex-shrink-0">•</span><span>Tudo usando banco de dados de produção</span></li> </ul> </div> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-5"> <h4 class="font-bold text-emerald-400 mb-3">✓ Teste em integração</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400 flex-shrink-0">•</span><span>Endpoints HTTP com auth e persistência real</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 flex-shrink-0">•</span><span>Fluxos que envolvem múltiplos serviços juntos</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 flex-shrink-0">•</span><span>Integrações com filas, cache e serviços externos (mockados)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 flex-shrink-0">•</span><span>Contratos de API (status codes, shape do response)</span></li> </ul> </div> </div> </section> <section id="topico-4" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">4</span> <h2 class="text-2xl font-bold">🎭 Testes E2E com Playwright/Cypress gerado por IA</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Testes End-to-End verificam fluxos completos do ponto de vista do usuário — clicando em botões, preenchendo formulários, navegando entre páginas. A IA pode gerar testes Playwright a partir de <strong class="text-blue-400">descrições de comportamento em linguagem natural</strong>, produzindo testes robustos em minutos. </p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-2">🎭 Playwright Gerado pela IA — Fluxo de Login</h3> <p class="text-xs text-neutral-500 mb-4">Output gerado a partir do prompt abaixo</p> <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 font-mono"><code>// e2e/auth/login.spec.ts
 import { test, expect } from '@playwright/test';
 
 test.describe('Fluxo de Login', () =&gt; {
@@ -446,7 +193,7 @@ test.describe('Fluxo de Login', () =&gt; {
     await expect(page).toHaveURL('/login');
   });
 
-  test('botêo de submit fica desabilitado com campos vazios', async ({ page }) =&gt; {
+  test('botão de submit fica desabilitado com campos vazios', async ({ page }) =&gt; {
     await expect(page.getByTestId('btn-submit')).toBeDisabled();
   });
 
@@ -458,13 +205,7 @@ test.describe('Fluxo de Login', () =&gt; {
     await page.goto('/login');
     await expect(page).toHaveURL('/dashboard');
   });
-});</code></pre>
-      </div>
-
-      <!-- Prompt used to generate it -->
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-3">📋 O Prompt Usado para Gerar Este Teste</h3>
-        <pre class="bg-dark-900 rounded-lg p-3 text-sm text-neutral-300 font-mono"><code>"Gere um teste Playwright para o fluxo de login da aplicaçêo.
+});</code></pre> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3">📋 O Prompt Usado para Gerar Este Teste</h3> <pre class="bg-dark-900 rounded-lg p-3 text-sm text-neutral-300 font-mono"><code>"Gere um teste Playwright para o fluxo de login da aplicação.
 
 Fluxo principal:
 1. Usuário acessa /login
@@ -474,94 +215,21 @@ Fluxo principal:
 
 Também cubra:
 - Credenciais inválidas (exibir mensagem de erro)
-- Botêo desabilitado com campos vazios
+- Botão desabilitado com campos vazios
 - Redirecionamento se já autenticado
 
 Regras obrigatórias:
 - Use getByTestId() — nunca seletores CSS ou texto
 - Timeout de 5s para navegações
 - Organize em describe com beforeEach
-- TypeScript com tipos corretos do Playwright"</code></pre>
-      </div>
-
-      <!-- Playwright vs Cypress comparison table -->
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4">📊 Playwright vs. Cypress para Testes Gerados por IA</h3>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm">
-            <thead>
-              <tr class="border-b border-dark-600">
-                <th class="text-left py-2 px-3 text-neutral-400">Critério</th>
-                <th class="text-left py-2 px-3 text-blue-400">Playwright</th>
-                <th class="text-left py-2 px-3 text-blue-400">Cypress</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-dark-700">
-              <tr>
-                <td class="py-2 px-3 text-neutral-400">Qualidade de geraçêo por IA</td>
-                <td class="py-2 px-3 text-emerald-400">Excelente — mais dados de treinamento</td>
-                <td class="py-2 px-3 text-neutral-300">Boa — API bem documentada</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-3 text-neutral-400">Multi-browser</td>
-                <td class="py-2 px-3 text-emerald-400">Chrome, Firefox, Safari, Edge</td>
-                <td class="py-2 px-3 text-neutral-300">Chrome-first, experimental outros</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-3 text-neutral-400">Paralelismo nativo</td>
-                <td class="py-2 px-3 text-emerald-400">Sim, worker threads</td>
-                <td class="py-2 px-3 text-neutral-300">Requer Cypress Cloud (pago)</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-3 text-neutral-400">Debugging visual</td>
-                <td class="py-2 px-3 text-neutral-300">Trace Viewer (bom)</td>
-                <td class="py-2 px-3 text-emerald-400">Time Travel Debugger (excelente)</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-3 text-neutral-400">Recomendado para</td>
-                <td class="py-2 px-3 text-neutral-300">Projetos novos, CI prioritário</td>
-                <td class="py-2 px-3 text-neutral-300">Times com foco em DX, debugging</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 5 -->
-    <section id="topico-5" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">5</span>
-        <h2 class="text-2xl font-bold">🔄 TDD invertido — escrever os testes primeiro</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        O TDD invertido é a técnica de vibe coding mais poderosa para features críticas: você pede para a IA escrever os testes que definem o comportamento esperado <strong class="text-blue-400">antes da implementaçêo</strong>, entêo pede para o agente implementar o código que faz os testes passarem. O agente sabe exatamente quando terminou.
-      </p>
-
-      <!-- 3-step process box -->
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-5">🔄 Processo em 3 Passos</h3>
-        <div class="space-y-4">
-          <div class="flex items-start space-x-4">
-            <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 text-blue-400 font-bold text-lg">1</div>
-            <div class="flex-1">
-              <p class="font-semibold mb-1">Descreva o comportamento em prompt</p>
-              <pre class="bg-dark-900 rounded p-3 text-xs text-neutral-300 font-mono"><code>"Escreva testes para uma funçêo validatePassword que:
+- TypeScript com tipos corretos do Playwright"</code></pre> </div> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">📊 Playwright vs. Cypress para Testes Gerados por IA</h3> <div class="overflow-x-auto"> <table class="w-full text-sm"> <thead> <tr class="border-b border-dark-600"> <th class="text-left py-2 px-3 text-neutral-400">Critério</th> <th class="text-left py-2 px-3 text-blue-400">Playwright</th> <th class="text-left py-2 px-3 text-blue-400">Cypress</th> </tr> </thead> <tbody class="divide-y divide-dark-700"> <tr> <td class="py-2 px-3 text-neutral-400">Qualidade de geração por IA</td> <td class="py-2 px-3 text-emerald-400">Excelente — mais dados de treinamento</td> <td class="py-2 px-3 text-neutral-300">Boa — API bem documentada</td> </tr> <tr> <td class="py-2 px-3 text-neutral-400">Multi-browser</td> <td class="py-2 px-3 text-emerald-400">Chrome, Firefox, Safari, Edge</td> <td class="py-2 px-3 text-neutral-300">Chrome-first, experimental outros</td> </tr> <tr> <td class="py-2 px-3 text-neutral-400">Paralelismo nativo</td> <td class="py-2 px-3 text-emerald-400">Sim, worker threads</td> <td class="py-2 px-3 text-neutral-300">Requer Cypress Cloud (pago)</td> </tr> <tr> <td class="py-2 px-3 text-neutral-400">Debugging visual</td> <td class="py-2 px-3 text-neutral-300">Trace Viewer (bom)</td> <td class="py-2 px-3 text-emerald-400">Time Travel Debugger (excelente)</td> </tr> <tr> <td class="py-2 px-3 text-neutral-400">Recomendado para</td> <td class="py-2 px-3 text-neutral-300">Projetos novos, CI prioritário</td> <td class="py-2 px-3 text-neutral-300">Times com foco em DX, debugging</td> </tr> </tbody> </table> </div> </div> </section> <section id="topico-5" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">5</span> <h2 class="text-2xl font-bold">🔄 TDD invertido — escrever os testes primeiro</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> O TDD invertido é a técnica de vibe coding mais poderosa para features críticas: você pede para a IA escrever os testes que definem o comportamento esperado <strong class="text-blue-400">antes da implementação</strong>, então pede para o agente implementar o código que faz os testes passarem. O agente sabe exatamente quando terminou. </p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-5">🔄 Processo em 3 Passos</h3> <div class="space-y-4"> <div class="flex items-start space-x-4"> <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 text-blue-400 font-bold text-lg">1</div> <div class="flex-1"> <p class="font-semibold mb-1">Descreva o comportamento em prompt</p> <pre class="bg-dark-900 rounded p-3 text-xs text-neutral-300 font-mono"><code>"Escreva testes para uma função validatePassword que:
 - Aceita senhas com 8+ caracteres
 - Exige ao menos uma maiúscula e uma minúscula
 - Exige ao menos um número
 - Rejeita espaços em branco
 - Retorna { valid: boolean, errors: string[] }
 
-NêO implemente a funçêo ainda. Apenas os testes."</code></pre>
-            </div>
-          </div>
-          <div class="flex items-start space-x-4">
-            <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 text-blue-400 font-bold text-lg">2</div>
-            <div class="flex-1">
-              <p class="font-semibold mb-1">IA gera testes que falham (red)</p>
-              <pre class="bg-dark-900 rounded p-3 text-xs text-neutral-300 font-mono"><code>// password.test.ts — gerado, todos falhando inicialmente
+Não implemente a função ainda. Apenas os testes."</code></pre> </div> </div> <div class="flex items-start space-x-4"> <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 text-blue-400 font-bold text-lg">2</div> <div class="flex-1"> <p class="font-semibold mb-1">IA gera testes que falham (red)</p> <pre class="bg-dark-900 rounded p-3 text-xs text-neutral-300 font-mono"><code>// password.test.ts — gerado, todos falhando inicialmente
 it('aceita senha válida "MinhaSenh4"', () =&gt; {
   expect(validatePassword('MinhaSenh4')).toEqual({ valid: true, errors: [] });
 });
@@ -570,26 +238,10 @@ it('rejeita senha sem número', () =&gt; {
   expect(result.valid).toBe(false);
   expect(result.errors).toContain('Deve conter ao menos um número');
 });
-// ... mais 8 testes cobrindo todos os requisitos</code></pre>
-            </div>
-          </div>
-          <div class="flex items-start space-x-4">
-            <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-emerald-400 font-bold text-lg">3</div>
-            <div class="flex-1">
-              <p class="font-semibold mb-1">IA implementa para fazer os testes passarem (green)</p>
-              <pre class="bg-dark-900 rounded p-3 text-xs text-neutral-300 font-mono"><code>"Agora implemente validatePassword em TypeScript
+// ... mais 8 testes cobrindo todos os requisitos</code></pre> </div> </div> <div class="flex items-start space-x-4"> <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-emerald-400 font-bold text-lg">3</div> <div class="flex-1"> <p class="font-semibold mb-1">IA implementa para fazer os testes passarem (green)</p> <pre class="bg-dark-900 rounded p-3 text-xs text-neutral-300 font-mono"><code>"Agora implemente validatePassword em TypeScript
 de forma que @src/utils/password.test.ts passe
 completamente. Execute npm run test para verificar
-antes de finalizar. Nêo modifique os testes."</code></pre>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Code example: full flow -->
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-3">Implementaçêo Resultante (gerada pela IA)</h3>
-        <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 font-mono"><code>// src/utils/password.ts — gerado para satisfazer os testes
+antes de finalizar. Não modifique os testes."</code></pre> </div> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3">Implementação Resultante (gerada pela IA)</h3> <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 font-mono"><code>// src/utils/password.ts — gerado para satisfazer os testes
 export function validatePassword(password: string): {
   valid: boolean;
   errors: string[];
@@ -605,80 +257,14 @@ export function validatePassword(password: string): {
   if (!/[0-9]/.test(password))
     errors.push('Deve conter ao menos um número');
   if (/\s/.test(password))
-    errors.push('Nêo deve conter espaços em branco');
+    errors.push('Não deve conter espaços em branco');
 
   return { valid: errors.length === 0, errors };
-}</code></pre>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-        <h3 class="text-lg font-semibold text-primary mb-3">💡 Por Que Esta Abordagem Produz Código Melhor</h3>
-        <p class="text-neutral-300 text-sm">Quando a IA implementa para satisfazer testes existentes, ela nêo pode "trapacear" — nêo pode tomar atalhos que funcionam no happy path mas quebram nos edge cases. Os testes forçam uma implementaçêo completa e correta. O agente também tem uma DoD (Definition of Done) objetiva: todos os testes passando.</p>
-      </div>
-    </section>
-
-    <!-- TÓPICO 6 -->
-    <section id="topico-6" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">6</span>
-        <h2 class="text-2xl font-bold">📈 Cobertura de código — métricas e como atingi-las com IA</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Cobertura de código mede que percentual das linhas, branches e funções sêo exercitados pelos testes. <strong class="text-blue-400">Targets diferentes por camada</strong> sêo mais eficazes do que uma meta única para todo o projeto.
-      </p>
-
-      <!-- Coverage targets table by layer -->
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4">📊 Targets de Cobertura por Camada</h3>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm">
-            <thead>
-              <tr class="border-b border-dark-600">
-                <th class="text-left py-2 px-3 text-neutral-400">Camada</th>
-                <th class="text-left py-2 px-3 text-blue-400">Target</th>
-                <th class="text-left py-2 px-3 text-neutral-400">Justificativa</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-dark-700">
-              <tr>
-                <td class="py-2 px-3 text-neutral-300">Utilitários e funções puras</td>
-                <td class="py-2 px-3 text-emerald-400 font-bold">90%+</td>
-                <td class="py-2 px-3 text-neutral-400">Fácil testar, alto impacto se quebrar</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-3 text-neutral-300">Services e lógica de negócio</td>
-                <td class="py-2 px-3 text-emerald-400 font-bold">85%+</td>
-                <td class="py-2 px-3 text-neutral-400">Core do sistema, máxima cobertura de branches</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-3 text-neutral-300">Controllers / Endpoints</td>
-                <td class="py-2 px-3 text-blue-400 font-bold">70%+</td>
-                <td class="py-2 px-3 text-neutral-400">Coberto pelos testes de integraçêo também</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-3 text-neutral-300">Testes E2E</td>
-                <td class="py-2 px-3 text-blue-400 font-bold">Fluxos críticos</td>
-                <td class="py-2 px-3 text-neutral-400">Login, checkout, cadastro — nêo % de linhas</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-3 text-neutral-300">Migrations e tipos</td>
-                <td class="py-2 px-3 text-neutral-500 font-bold">Excluir</td>
-                <td class="py-2 px-3 text-neutral-400">Nêo contabilizar no relatório de cobertura</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Prompt to check and improve coverage -->
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-3">📋 Prompt para Verificar e Melhorar Cobertura</h3>
-        <pre class="bg-dark-900 rounded-lg p-3 text-sm text-neutral-300 font-mono"><code>"Execute npm run test:coverage e analise o relatório.
+}</code></pre> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3">💡 Por Que Esta Abordagem Produz Código Melhor</h3> <p class="text-neutral-300 text-sm">Quando a IA implementa para satisfazer testes existentes, ela não pode "trapacear" — não pode tomar atalhos que funcionam no happy path mas quebram nos edge cases. Os testes forçam uma implementação completa e correta. O agente também tem uma DoD (Definition of Done) objetiva: todos os testes passando.</p> </div> </section> <section id="topico-6" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">6</span> <h2 class="text-2xl font-bold">📈 Cobertura de código — métricas e como atingi-las com IA</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Cobertura de código mede que percentual das linhas, branches e funções são exercitados pelos testes. <strong class="text-blue-400">Targets diferentes por camada</strong> são mais eficazes do que uma meta única para todo o projeto. </p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">📊 Targets de Cobertura por Camada</h3> <div class="overflow-x-auto"> <table class="w-full text-sm"> <thead> <tr class="border-b border-dark-600"> <th class="text-left py-2 px-3 text-neutral-400">Camada</th> <th class="text-left py-2 px-3 text-blue-400">Target</th> <th class="text-left py-2 px-3 text-neutral-400">Justificativa</th> </tr> </thead> <tbody class="divide-y divide-dark-700"> <tr> <td class="py-2 px-3 text-neutral-300">Utilitários e funções puras</td> <td class="py-2 px-3 text-emerald-400 font-bold">90%+</td> <td class="py-2 px-3 text-neutral-400">Fácil testar, alto impacto se quebrar</td> </tr> <tr> <td class="py-2 px-3 text-neutral-300">Services e lógica de negócio</td> <td class="py-2 px-3 text-emerald-400 font-bold">85%+</td> <td class="py-2 px-3 text-neutral-400">Core do sistema, máxima cobertura de branches</td> </tr> <tr> <td class="py-2 px-3 text-neutral-300">Controllers / Endpoints</td> <td class="py-2 px-3 text-blue-400 font-bold">70%+</td> <td class="py-2 px-3 text-neutral-400">Coberto pelos testes de integração também</td> </tr> <tr> <td class="py-2 px-3 text-neutral-300">Testes E2E</td> <td class="py-2 px-3 text-blue-400 font-bold">Fluxos críticos</td> <td class="py-2 px-3 text-neutral-400">Login, checkout, cadastro — não % de linhas</td> </tr> <tr> <td class="py-2 px-3 text-neutral-300">Migrations e tipos</td> <td class="py-2 px-3 text-neutral-500 font-bold">Excluir</td> <td class="py-2 px-3 text-neutral-400">Não contabilizar no relatório de cobertura</td> </tr> </tbody> </table> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3">📋 Prompt para Verificar e Melhorar Cobertura</h3> <pre class="bg-dark-900 rounded-lg p-3 text-sm text-neutral-300 font-mono"><code>"Execute npm run test:coverage e analise o relatório.
 
 @src/services/OrderService.ts tem apenas 45% de cobertura.
 
-Identifique os branches nêo cobertos no relatório HTML
+Identifique os branches não cobertos no relatório HTML
 (coverage/index.html) e gere testes adicionais para atingir 85%+.
 
 Foco especial em:
@@ -686,13 +272,7 @@ Foco especial em:
 - Condicionais de negócio (pedido cancelado, reembolso, estoque 0)
 - Fluxos de edge case que o relatório mostra como uncovered (marcados em vermelho)
 
-NêO modifique o código de produçêo para aumentar cobertura."</code></pre>
-      </div>
-
-      <!-- GitHub Action for coverage reporting -->
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4">⚙️ GitHub Action para Relatório de Cobertura</h3>
-        <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 font-mono"><code># .github/workflows/coverage.yml
+Não modifique o código de produção para aumentar cobertura."</code></pre> </div> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">⚙️ GitHub Action para Relatório de Cobertura</h3> <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 font-mono"><code># .github/workflows/coverage.yml
 name: Coverage Report
 
 on:
@@ -724,67 +304,7 @@ jobs:
 
       - name: Comment coverage on PR
         uses: davelosert/vitest-coverage-report-action@v2
-        # Adiciona comentário no PR com diff de cobertura</code></pre>
-      </div>
-
-      <!-- Alert about 100% coverage trap -->
-      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3">⚠️ A Armadilha dos 100% de Cobertura</h3>
-        <p class="text-neutral-300 text-sm mb-3">100% de cobertura nêo significa zero bugs. Um teste que apenas verifica "nêo lança exceçêo" conta como cobertura total. A IA pode facilmente gerar testes que executam todo o código sem fazer nenhuma asserçêo útil.</p>
-        <p class="text-neutral-300 text-sm">Instrua sempre: <strong class="text-white">"testes devem verificar o comportamento esperado com asserções explícitas — nêo apenas que o código executa sem erro."</strong> Cobertura de qualidade &gt; cobertura de quantidade.</p>
-      </div>
-    </section>
-
-    <!-- TÓPICO 7 -->
-    <section id="topico-7" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">7</span>
-        <h2 class="text-2xl font-bold">🔍 Debugging sistemático — protocolo em 4 passos</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Debugging eficaz com IA requer isolamento do problema antes de enviar ao agente. O <strong class="text-blue-400">contexto mínimo viável para debugging</strong> é a habilidade mais valiosa: quanto menor e mais preciso o problema isolado, maior a probabilidade de resoluçêo na primeira tentativa.
-      </p>
-
-      <!-- 4-step debugging protocol -->
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-5">🔬 Protocolo de Debugging em 4 Passos</h3>
-        <div class="space-y-4">
-          <div class="flex items-start space-x-4">
-            <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 text-blue-400 font-bold text-lg">1</div>
-            <div>
-              <p class="font-semibold mb-1">Isolar — reduza o escopo ao máximo</p>
-              <p class="text-sm text-neutral-400">Identifique o arquivo e a funçêo exatos onde o bug ocorre. Se possível, escreva um teste que reproduz o problema em isolamento. Quanto menor o código relevante, melhor.</p>
-            </div>
-          </div>
-          <div class="flex items-start space-x-4">
-            <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 text-blue-400 font-bold text-lg">2</div>
-            <div>
-              <p class="font-semibold mb-1">Reproduzir minimamente — crie um caso de reproduçêo</p>
-              <p class="text-sm text-neutral-400">Um teste que falha de forma determinística é muito mais útil do que uma descriçêo de problema. "Este teste falha com entrada X e espera Y mas retorna Z" é contexto preciso.</p>
-            </div>
-          </div>
-          <div class="flex items-start space-x-4">
-            <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 text-blue-400 font-bold text-lg">3</div>
-            <div>
-              <p class="font-semibold mb-1">Fornecer contexto ao agente — use o template</p>
-              <p class="text-sm text-neutral-400">Inclua: erro + stack trace + código relevante + ambiente + o que você já tentou + comportamento esperado vs. observado.</p>
-            </div>
-          </div>
-          <div class="flex items-start space-x-4">
-            <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-emerald-400 font-bold text-lg">4</div>
-            <div>
-              <p class="font-semibold mb-1">Verificar o fix — com teste automatizado</p>
-              <p class="text-sm text-neutral-400">A correçêo deve fazer o teste de reproduçêo passar. Peça ao agente: "execute o teste de regressêo para confirmar que o fix funciona e nêo quebrou outros testes."</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Prompt template for debugging -->
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-3">📋 Template de Prompt para Debugging Eficaz</h3>
-        <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 font-mono"><code>## Erro
+        # Adiciona comentário no PR com diff de cobertura</code></pre> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h3 class="text-lg font-semibold text-red-400 mb-3">⚠️ A Armadilha dos 100% de Cobertura</h3> <p class="text-neutral-300 text-sm mb-3">100% de cobertura não significa zero bugs. Um teste que apenas verifica "não lança exceção" conta como cobertura total. A IA pode facilmente gerar testes que executam todo o código sem fazer nenhuma asserção útil.</p> <p class="text-neutral-300 text-sm">Instrua sempre: <strong class="text-white">"testes devem verificar o comportamento esperado com asserções explícitas — não apenas que o código executa sem erro."</strong> Cobertura de qualidade &gt; cobertura de quantidade.</p> </div> </section> <section id="topico-7" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">7</span> <h2 class="text-2xl font-bold">🔍 Debugging sistemático — protocolo em 4 passos</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Debugging eficaz com IA requer isolamento do problema antes de enviar ao agente. O <strong class="text-blue-400">contexto mínimo viável para debugging</strong> é a habilidade mais valiosa: quanto menor e mais preciso o problema isolado, maior a probabilidade de resolução na primeira tentativa. </p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-5">🔬 Protocolo de Debugging em 4 Passos</h3> <div class="space-y-4"> <div class="flex items-start space-x-4"> <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 text-blue-400 font-bold text-lg">1</div> <div> <p class="font-semibold mb-1">Isolar — reduza o escopo ao máximo</p> <p class="text-sm text-neutral-400">Identifique o arquivo e a função exatos onde o bug ocorre. Se possível, escreva um teste que reproduz o problema em isolamento. Quanto menor o código relevante, melhor.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 text-blue-400 font-bold text-lg">2</div> <div> <p class="font-semibold mb-1">Reproduzir minimamente — crie um caso de reprodução</p> <p class="text-sm text-neutral-400">Um teste que falha de forma determinística é muito mais útil do que uma descrição de problema. "Este teste falha com entrada X e espera Y mas retorna Z" é contexto preciso.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 text-blue-400 font-bold text-lg">3</div> <div> <p class="font-semibold mb-1">Fornecer contexto ao agente — use o template</p> <p class="text-sm text-neutral-400">Inclua: erro + stack trace + código relevante + ambiente + o que você já tentou + comportamento esperado vs. observado.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-emerald-400 font-bold text-lg">4</div> <div> <p class="font-semibold mb-1">Verificar o fix — com teste automatizado</p> <p class="text-sm text-neutral-400">A correção deve fazer o teste de reprodução passar. Peça ao agente: "execute o teste de regressão para confirmar que o fix funciona e não quebrou outros testes."</p> </div> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3">📋 Template de Prompt para Debugging Eficaz</h3> <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 font-mono"><code>## Erro
 TypeError: Cannot read properties of undefined (reading 'id')
 at OrderService.createOrder (OrderService.ts:47)
 at OrderController.post (OrderController.ts:23)
@@ -807,99 +327,10 @@ at OrderController.post (OrderController.ts:23)
 - Esperado: usuário autenticado sempre tem user populado
 - Observado: user é undefined apenas quando req vem do webhook
 
-## Teste de regressêo que deve passar após o fix
+## Teste de regressão que deve passar após o fix
 it('cria pedido via webhook sem lançar erro', async () =&gt; {
   // ...
-});</code></pre>
-      </div>
-
-      <!-- Do/Don't grid for debugging prompts -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-5">
-          <h4 class="font-bold text-red-400 mb-3">✗ Prompts de debugging ineficazes</h4>
-          <ul class="space-y-2 text-sm text-neutral-400">
-            <li class="flex items-start space-x-2"><span class="text-red-400 flex-shrink-0">•</span><span>"Meu app está quebrado, olha o código"</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 flex-shrink-0">•</span><span>Enviar apenas a mensagem de erro sem stack trace</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 flex-shrink-0">•</span><span>Anexar 10 arquivos sem indicar qual é relevante</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400 flex-shrink-0">•</span><span>"Tenta consertar isso de algum jeito"</span></li>
-          </ul>
-        </div>
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-5">
-          <h4 class="font-bold text-emerald-400 mb-3">✓ Prompts de debugging eficazes</h4>
-          <ul class="space-y-2 text-sm text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 flex-shrink-0">•</span><span>Erro + stack trace + 2 arquivos relevantes máximo</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 flex-shrink-0">•</span><span>Comportamento esperado E observado claramente distintos</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 flex-shrink-0">•</span><span>O que você já tentou (evita sugestões redundantes)</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400 flex-shrink-0">•</span><span>Teste que reproduz o problema de forma determinística</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESUMO FINAL -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8">
-        <h2 class="text-2xl font-bold mb-6 flex items-center">
-          <span class="mr-3">✅</span> Resumo do Módulo 4.5
-        </h2>
-        <div class="space-y-4 mb-8">
-          <div class="flex items-start space-x-3">
-            <span class="text-blue-400 mt-1">✓</span>
-            <div><strong class="text-white">Testes = guardrail</strong><span class="text-neutral-400"> — projetos com suite robusta falham 3x menos em produçêo. Karpathy: "você nêo voa cego com agentes."</span></div>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="text-blue-400 mt-1">✓</span>
-            <div><strong class="text-white">Unitários completos</strong><span class="text-neutral-400"> — funçêo + prompt + testes gerados. Sempre peça edge cases explicitamente. Test-first produz código melhor.</span></div>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="text-blue-400 mt-1">✓</span>
-            <div><strong class="text-white">Integraçêo certa</strong><span class="text-neutral-400"> — endpoints HTTP com auth e persistência real. Nêo teste lógica simples em integraçêo.</span></div>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="text-blue-400 mt-1">✓</span>
-            <div><strong class="text-white">E2E com data-testid</strong><span class="text-neutral-400"> — Playwright gera testes de login/checkout por descriçêo natural. Seletores estáveis sêo essenciais.</span></div>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="text-blue-400 mt-1">✓</span>
-            <div><strong class="text-white">TDD invertido</strong><span class="text-neutral-400"> — describe → testes falhando → implementaçêo. O agente tem DoD objetiva: todos os testes passando.</span></div>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="text-blue-400 mt-1">✓</span>
-            <div><strong class="text-white">Targets por camada</strong><span class="text-neutral-400"> — unitários 90%+, serviços 85%+, controllers 70%+. GitHub Action reporta diff no PR. Evite a armadilha dos 100%.</span></div>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="text-blue-400 mt-1">✓</span>
-            <div><strong class="text-white">Debugging em 4 passos</strong><span class="text-neutral-400"> — isolar, reproduzir, fornecer contexto, verificar fix com teste. Template completo = resoluçêo na primeira mensagem.</span></div>
-          </div>
-        </div>
-
-        <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-          <h3 class="font-semibold text-blue-400 mb-2">Próximo Módulo:</h3>
-          <p class="text-neutral-300">4.6 — 🚢 CI/CD e Deploy Profissional: pipelines automáticos, SAST integrado, feature flags e monitoramento pós-deploy</p>
-        </div>
-
-        <div class="flex justify-start gap-4">
-          <a href="modulo-4-4.html" class="px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">
-            ← Módulo 4.4
-          </a>
-          <a href="modulo-4-6.html" class="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors">
-            Próximo Módulo →
-          </a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-dark-600 py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-      <p>⚡ Vibe Coding — Módulo 4.5 · <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a></p>
-    </div>
-  </footer>
-
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
+});</code></pre> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-5"> <h4 class="font-bold text-red-400 mb-3">✗ Prompts de debugging ineficazes</h4> <ul class="space-y-2 text-sm text-neutral-400"> <li class="flex items-start space-x-2"><span class="text-red-400 flex-shrink-0">•</span><span>"Meu app está quebrado, olha o código"</span></li> <li class="flex items-start space-x-2"><span class="text-red-400 flex-shrink-0">•</span><span>Enviar apenas a mensagem de erro sem stack trace</span></li> <li class="flex items-start space-x-2"><span class="text-red-400 flex-shrink-0">•</span><span>Anexar 10 arquivos sem indicar qual é relevante</span></li> <li class="flex items-start space-x-2"><span class="text-red-400 flex-shrink-0">•</span><span>"Tenta consertar isso de algum jeito"</span></li> </ul> </div> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-5"> <h4 class="font-bold text-emerald-400 mb-3">✓ Prompts de debugging eficazes</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400 flex-shrink-0">•</span><span>Erro + stack trace + 2 arquivos relevantes máximo</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 flex-shrink-0">•</span><span>Comportamento esperado E observado claramente distintos</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 flex-shrink-0">•</span><span>O que você já tentou (evita sugestões redundantes)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 flex-shrink-0">•</span><span>Teste que reproduz o problema de forma determinística</span></li> </ul> </div> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"> <span class="mr-3">✅</span> Resumo do Módulo 4.5 </h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"> <span class="text-blue-400 mt-1">✓</span> <div><strong class="text-white">Testes = guardrail</strong><span class="text-neutral-400"> — projetos com suite robusta falham 3x menos em produção. Karpathy: "você não voa cego com agentes."</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-blue-400 mt-1">✓</span> <div><strong class="text-white">Unitários completos</strong><span class="text-neutral-400"> — função + prompt + testes gerados. Sempre peça edge cases explicitamente. Test-first produz código melhor.</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-blue-400 mt-1">✓</span> <div><strong class="text-white">Integração certa</strong><span class="text-neutral-400"> — endpoints HTTP com auth e persistência real. Não teste lógica simples em integração.</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-blue-400 mt-1">✓</span> <div><strong class="text-white">E2E com data-testid</strong><span class="text-neutral-400"> — Playwright gera testes de login/checkout por descrição natural. Seletores estáveis são essenciais.</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-blue-400 mt-1">✓</span> <div><strong class="text-white">TDD invertido</strong><span class="text-neutral-400"> — describe → testes falhando → implementação. O agente tem DoD objetiva: todos os testes passando.</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-blue-400 mt-1">✓</span> <div><strong class="text-white">Targets por camada</strong><span class="text-neutral-400"> — unitários 90%+, serviços 85%+, controllers 70%+. GitHub Action reporta diff no PR. Evite a armadilha dos 100%.</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-blue-400 mt-1">✓</span> <div><strong class="text-white">Debugging em 4 passos</strong><span class="text-neutral-400"> — isolar, reproduzir, fornecer contexto, verificar fix com teste. Template completo = resolução na primeira mensagem.</span></div> </div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-blue-400 mb-2">Próximo Módulo:</h3> <p class="text-neutral-300">4.6 — 🚢 CI/CD e Deploy Profissional: pipelines automáticos, SAST integrado, feature flags e monitoramento pós-deploy</p> </div> <div class="flex justify-start gap-4"> <a href="modulo-4-4.html" class="px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors"> ← Módulo 4.4 </a> <a href="modulo-4-6.html" class="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors"> Próximo Módulo → </a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>⚡ Vibe Coding — Módulo 4.5 · <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a></p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -914,7 +345,45 @@ it('cria pedido via webhook sem lançar erro', async () =&gt; {
       themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
